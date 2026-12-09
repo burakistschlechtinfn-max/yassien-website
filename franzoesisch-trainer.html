@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Französisch-Trainer – Découvertes 3 · Unité 1</title>
+<style>
+:root{--blue:#3659d9;--ink:#20243a;--muted:#667085;--bg:#f5f6fb;--line:#e5e7ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+header{background:linear-gradient(125deg,#243b9b,#6479e8);color:white;padding:38px 20px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}h1{font-size:clamp(2rem,5vw,3rem);margin:8px 0}header p{max-width:650px}
+main{padding:25px 0 55px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 25px #26335a0c}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:inherit;background:white}.tab[aria-selected=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{background:#f3f5ff}
+.example{background:#f1f3ff;border-left:4px solid var(--blue);padding:12px;border-radius:8px;margin:12px 0}
+.question{padding:15px 0;border-bottom:1px solid var(--line)}.question p{font-weight:700}.choices{display:flex;gap:8px;flex-wrap:wrap}.feedback{min-height:1.5em;font-weight:700}.good{color:#16804a}.bad{color:#b54737}
+.progress{height:9px;background:#edf0f7;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--blue)}
+small,.muted{color:var(--muted)}footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><small style="color:#e4e9ff">FRANZÖSISCH · DÉCOUVERTES 3</small><h1>Bonjour et bienvenue !</h1><p>Dein interaktiver Lerntrainer für Unité 1: Wiederhole Wortschatz, lerne Grammatik und teste dein Wissen.</p></div></header>
+<main class="wrap">
+<section class="card"><h2>Dein Lernfortschritt</h2><div class="progress"><span id="bar"></span></div><small id="score">0 von 8 Aufgaben richtig</small></section>
+<div class="tabs" role="tablist"><button class="tab" data-tab="words" aria-selected="true">Wortschatz</button><button class="tab" data-tab="grammar" aria-selected="false">Grammatik</button><button class="tab" data-tab="quiz" aria-selected="false">Übungen</button></div>
+<section class="panel active" id="words"><div class="grid">
+<article class="card"><h2>Wichtige Verben</h2><table><tr><th>Französisch</th><th>Deutsch</th></tr><tr><td>parler</td><td>sprechen</td></tr><tr><td>aimer</td><td>mögen</td></tr><tr><td>habiter</td><td>wohnen</td></tr><tr><td>écouter</td><td>zuhören</td></tr><tr><td>regarder</td><td>anschauen</td></tr><tr><td>jouer</td><td>spielen</td></tr><tr><td>préférer</td><td>bevorzugen</td></tr><tr><td>détester</td><td>gar nicht mögen</td></tr></table></article>
+<article class="card"><h2>Personen und Freizeit</h2><table><tr><th>Französisch</th><th>Deutsch</th></tr><tr><td>un copain / une copine</td><td>Freund / Freundin</td></tr><tr><td>la famille</td><td>die Familie</td></tr><tr><td>le collège</td><td>die Schule</td></tr><tr><td>les loisirs</td><td>Freizeitaktivitäten</td></tr><tr><td>la musique</td><td>Musik</td></tr><tr><td>le sport</td><td>Sport</td></tr><tr><td>souvent</td><td>oft</td></tr><tr><td>parfois</td><td>manchmal</td></tr></table></article>
+</div></section>
+<section class="panel" id="grammar"><div class="grid">
+<article class="card"><h2>Regelmäßige Verben auf -er</h2><p>Entferne beim Verb den Infinitivteil <b>-er</b> und ergänze die passende Endung.</p><table><tr><th>Person</th><th>parler</th></tr><tr><td>je</td><td>parle</td></tr><tr><td>tu</td><td>parles</td></tr><tr><td>il / elle / on</td><td>parle</td></tr><tr><td>nous</td><td>parlons</td></tr><tr><td>vous</td><td>parlez</td></tr><tr><td>ils / elles</td><td>parlent</td></tr></table><div class="example">Tu parles français. – Du sprichst Französisch.</div><p class="muted">Die Endungen -e, -es und -ent sind oft stumm.</p></article>
+<article class="card"><h2>Verneinung mit ne … pas</h2><p>Bei einer Verneinung stehen <b>ne</b> und <b>pas</b> um das konjugierte Verb.</p><div class="example">Je parle français. → Je <b>ne</b> parle <b>pas</b> français.</div><p>Vor einem Vokal wird ne zu n’:</p><div class="example">J’aime le sport. → Je <b>n’aime pas</b> le sport.</div></article>
+</div></section>
+<section class="panel" id="quiz"><article class="card"><h2>Teste dein Wissen</h2><p class="muted">Wähle die richtige Antwort. Bei einer falschen Antwort kannst du es erneut versuchen.</p>
+<div class="question" data-answer="parles"><p>1. Tu ___ français.</p><div class="choices"><button>parle</button><button>parles</button><button>parlez</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="sprechen"><p>2. Was bedeutet „parler“?</p><div class="choices"><button>spielen</button><button>sprechen</button><button>wohnen</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="parlons"><p>3. Nous ___ ensemble.</p><div class="choices"><button>parlons</button><button>parlez</button><button>parlent</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="pas"><p>4. Je ne parle ___ anglais.</p><div class="choices"><button>plus</button><button>pas</button><button>rien</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="aime"><p>5. J’___ la musique.</p><div class="choices"><button>aimes</button><button>aime</button><button>aiment</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="wohnen"><p>6. Was bedeutet „habiter“?</p><div class="choices"><button>wohnen</button><button>zuhören</button><button>anschauen</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="parlez"><p>7. Vous ___ français.</p><div class="choices"><button>parlent</button><button>parlons</button><button>parlez</button></div><div class="feedback"></div></div>
+<div class="question" data-answer="Je n’aime pas le sport."><p>8. Verneine: J’aime le sport.</p><div class="choices"><button>Je ne aime pas le sport.</button><button>Je n’aime pas le sport.</button><button>Je pas aime le sport.</button></div><div class="feedback"></div></div>
+<p id="result" aria-live="polite">Viel Erfolg !</p><button class="primary" id="reset">Übungen zurücksetzen</button>
+</article></section>
+</main><footer>Französisch-Trainer · Découvertes 3 – Unité 1</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));panels.forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));}));
+const qs=[...document.querySelectorAll('.question')],done=new Set();let score=0;
+function update(){document.getElementById('bar').style.width=(score/qs.length*100)+'%';document.getElementById('score').textContent=score+' von '+qs.length+' Aufgaben richtig';document.getElementById('result').textContent=score===qs.length?'Fantastisch – alles richtig!':score+' von '+qs.length+' richtig. Weiter üben!';}
+qs.forEach((q,i)=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(done.has(i))return;const f=q.querySelector('.feedback');if(b.textContent.trim()===q.dataset.answer){f.textContent='Richtig! Très bien!';f.className='feedback good';score++;done.add(i);q.querySelectorAll('button').forEach(x=>x.disabled=true);}else{f.textContent='Noch nicht ganz – versuche es erneut.';f.className='feedback bad';}update();})));
+document.getElementById('reset').addEventListener('click',()=>{score=0;done.clear();qs.forEach(q=>{q.querySelector('.feedback').textContent='';q.querySelector('.feedback').className='feedback';q.querySelectorAll('button').forEach(b=>b.disabled=false);});update();});
+</script>
+</body></html>
