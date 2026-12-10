@@ -20,28 +20,28 @@
 
 <section id="vocab" class="panel">
 <h1>Vokabeltrainer</h1>
-<p class="muted">Lerne alle diktierten Wörter und Ausdrücke mit Karteikarten. Du kannst die Richtung wechseln, gezielt suchen und bekannte Wörter markieren.</p>
+<p class="muted">Du bekommst eine Vokabel angezeigt und musst die Übersetzung selbst eintippen oder mit dem Apple Pencil über iPad-Kritzeln schreiben. Danach wird deine Antwort kontrolliert.</p>
 <div class="card">
 <div class="grid">
 <label>Suche <input id="vocabSearch" type="search" placeholder="Französisch oder Deutsch suchen" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit"></label>
 <label>Lernrichtung <select id="vocabDirection" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="fr">Französisch → Deutsch</option><option value="de">Deutsch → Französisch</option></select></label>
 </div>
 <p class="notice" id="vocabCount"></p>
-<div id="vocabCard" class="lessonbox" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer" role="button" tabindex="0" aria-label="Karte umdrehen">
+<div id="vocabCard" class="lessonbox" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
 <span class="tag" id="vocabCardLabel">FRANZÖSISCH</span><h2 id="vocabFront" style="font-size:clamp(23px,4vw,32px);margin:18px 0"></h2>
-<p class="muted" id="vocabHint">Tippe auf die Karte, um die Übersetzung zu sehen.</p><h2 id="vocabBack" style="display:none;color:var(--blue);margin:10px 0"></h2>
+<p class="muted" id="vocabHint">Übersetze diese Vokabel in der gewählten Lernrichtung.</p><h2 id="vocabBack" style="display:none;color:var(--blue);margin:10px 0"></h2>
 </div>
 <div class="actions">
-<button id="vocabFlip" class="primary">Übersetzung zeigen</button><button id="vocabKnown">✓ Kann ich</button><button id="vocabAgain">↻ Noch üben</button>
+<button id="vocabKnown">✓ Kann ich bereits</button><button id="vocabAgain">↻ Noch üben</button>
 <button id="vocabPrev">← Zurück</button><button id="vocabNext">Weiter →</button><button id="vocabShuffle">Mischen</button>
 </div>
 <p class="notice" id="vocabProgress"></p>
 <div class="lessonbox" style="text-align:left">
-<h3>Selbst schreiben – mit Apple Pencil</h3>
-<p class="notice">Schreibe die Übersetzung mit dem Apple Pencil in das Feld. Auf dem iPad wandelt „Kritzeln“ (Scribble) deine Handschrift in Text um. Die Website kontrolliert anschließend den erkannten Text. Die freien Schreibflächen darunter nehmen ausschließlich Apple-Pencil-Eingaben an.</p>
+<h3>Deine Antwort</h3>
+<p class="notice">Schreibe die Übersetzung hier hinein. Auf dem iPad kannst du mit dem Apple Pencil in das Feld schreiben; „Kritzeln“ wandelt deine Handschrift in Text um. Die Website prüft danach deine Eingabe. Achte auf die französischen Akzente.</p>
 <label for="vocabWritten"><b>Deine Übersetzung</b></label>
 <input id="vocabWritten" type="text" autocomplete="off" placeholder="Hier mit dem Apple Pencil schreiben …" style="display:block;width:100%;margin-top:8px;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff">
-<div class="actions"><button id="vocabCheck" class="primary">Antwort kontrollieren</button><button id="vocabShowAnswer">Lösung anzeigen</button></div>
+<div class="actions"><button id="vocabCheck" class="primary">Antwort kontrollieren</button><button id="vocabShowAnswer">Lösung anzeigen</button><button id="vocabNextQuestion">Nächste Vokabel →</button></div>
 <p id="vocabFeedback" aria-live="polite" style="font-weight:700"></p>
 </div>
 </div>
@@ -123,13 +123,11 @@ function vocabRender(){
  document.getElementById('vocabBack').textContent=vocabItems[item][frMode?1:0];
  document.getElementById('vocabBack').style.display=vocabFlipped?'block':'none';
  document.getElementById('vocabHint').style.display=vocabFlipped?'none':'block';
- document.getElementById('vocabFlip').textContent=vocabFlipped?'Karte verbergen':'Übersetzung zeigen';
+ const flipButton=document.getElementById('vocabFlip'); if(flipButton) flipButton.style.display='none';
  document.getElementById('vocabKnown').textContent=vocabKnown.has(item)?'✓ Schon gekonnt':'✓ Kann ich';
 }
 function vocabFlip(){vocabFlipped=!vocabFlipped;vocabRender();}
-document.getElementById('vocabCard').addEventListener('click',vocabFlip);
-document.getElementById('vocabCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vocabFlip();}});
-document.getElementById('vocabFlip').addEventListener('click',vocabFlip);
+
 document.getElementById('vocabSearch').addEventListener('input',()=>{vocabIndex=0;vocabFlipped=false;vocabRender();});
 document.getElementById('vocabDirection').addEventListener('change',()=>{vocabFlipped=false;vocabRender();});
 document.getElementById('vocabNext').addEventListener('click',()=>{const n=vocabFiltered().length;if(n){vocabIndex=(vocabIndex+1)%n;vocabFlipped=false;vocabRender();}});
@@ -163,6 +161,7 @@ function checkVocabWritten(){
 }
 document.getElementById('vocabCheck').addEventListener('click',checkVocabWritten);
 document.getElementById('vocabWritten').addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabWritten();});
+document.getElementById('vocabNextQuestion').addEventListener('click',()=>{const n=vocabFiltered().length;if(n){vocabIndex=(vocabIndex+1)%n;vocabFlipped=false;vocabRender();}document.getElementById('vocabWritten').value='';document.getElementById('vocabFeedback').textContent='';});
 document.getElementById('vocabShowAnswer').addEventListener('click',()=>{
  const item=vocabFiltered()[vocabIndex];if(item===undefined)return;
  const frMode=document.getElementById('vocabDirection').value==='fr';
