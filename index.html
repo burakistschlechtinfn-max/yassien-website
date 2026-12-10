@@ -9,7 +9,7 @@
 </style></head>
 <body>
 <header><div class="brand">Bonjour<span>!</span> Français</div><div class="muted">Dein Schritt-für-Schritt-Lernheft · mit Schreibfeldern für Apple Pencil</div></header>
-<nav><button class="navbtn active" data-tab="start">Übersicht</button><button class="navbtn" data-tab="learn">Lernpfad</button><button class="navbtn" data-tab="practice">Übungen</button><button class="navbtn" data-tab="reading">Leseverstehen</button><button class="navbtn" data-tab="exam">Probearbeiten</button></nav>
+<nav><button class="navbtn active" data-tab="start">Übersicht</button><button class="navbtn" data-tab="learn">Lernpfad</button><button class="navbtn" data-tab="vocab">Vokabeln</button><button class="navbtn" data-tab="practice">Übungen</button><button class="navbtn" data-tab="reading">Leseverstehen</button><button class="navbtn" data-tab="exam">Probearbeiten</button></nav>
 <main>
 <section id="start" class="panel active">
 <div class="hero"><span class="tag">TON PARCOURS</span><h1>Französisch – Thema für Thema</h1><p class="muted">Arbeite die Checkliste von oben nach unten durch. Zu jeder Lektion gibt es verschiedene Aufgaben. In den zweizeiligen Schreibfeldern kannst du direkt mit dem Finger oder Apple Pencil schreiben.</p><button class="primary" data-go="learn">Mit Thema 1 anfangen →</button></div>
@@ -17,6 +17,28 @@
 <div class="grid"><div class="card"><span class="tag">LERNEN</span><h2>Erklärungen</h2><p class="muted">Regeln, Beispiele und kleine Merkhilfen in sinnvoller Reihenfolge.</p><button data-go="learn">Lernpfad öffnen</button></div><div class="card"><span class="tag">ÜBEN</span><h2>Abwechslungsreiche Aufgaben</h2><p class="muted">Zuordnen, auswählen, korrigieren, lesen und selbst formulieren.</p><button data-go="practice">Übungen öffnen</button></div></div>
 </section>
 <section id="learn" class="panel"><h1>Dein Lernpfad</h1><p class="muted">Die Themen sind in der Reihenfolge deiner Checkliste sortiert.</p><div id="lessons"></div></section>
+
+<section id="vocab" class="panel">
+<h1>Vokabeltrainer</h1>
+<p class="muted">Lerne alle diktierten Wörter und Ausdrücke mit Karteikarten. Du kannst die Richtung wechseln, gezielt suchen und bekannte Wörter markieren.</p>
+<div class="card">
+<div class="grid">
+<label>Suche <input id="vocabSearch" type="search" placeholder="Französisch oder Deutsch suchen" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit"></label>
+<label>Lernrichtung <select id="vocabDirection" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="fr">Französisch → Deutsch</option><option value="de">Deutsch → Französisch</option></select></label>
+</div>
+<p class="notice" id="vocabCount"></p>
+<div id="vocabCard" class="lessonbox" style="min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer" role="button" tabindex="0" aria-label="Karte umdrehen">
+<span class="tag" id="vocabCardLabel">FRANZÖSISCH</span><h2 id="vocabFront" style="font-size:clamp(23px,4vw,32px);margin:18px 0"></h2>
+<p class="muted" id="vocabHint">Tippe auf die Karte, um die Übersetzung zu sehen.</p><h2 id="vocabBack" style="display:none;color:var(--blue);margin:10px 0"></h2>
+</div>
+<div class="actions">
+<button id="vocabFlip" class="primary">Übersetzung zeigen</button><button id="vocabKnown">✓ Kann ich</button><button id="vocabAgain">↻ Noch üben</button>
+<button id="vocabPrev">← Zurück</button><button id="vocabNext">Weiter →</button><button id="vocabShuffle">Mischen</button>
+</div>
+<p class="notice" id="vocabProgress"></p>
+</div>
+<div class="card"><h2>Alle Vokabeln auf einen Blick</h2><div id="vocabList"></div></div>
+</section>
 <section id="practice" class="panel"><h1>Übungen</h1><p class="muted">Nicht immer Lückentexte: Wähle, ordne gedanklich zu, verbessere Sätze und schreibe eigene Antworten.</p>
 <div class="card"><span class="tag">THEMA 1 · VERBEN</span><h2>Welche Form passt?</h2><div class="task"><b>1. Ergänze den Satz, indem du die richtige Antwort auswählst.</b><p>Nous ___ français.</p><div class="choices"><label class="choice"><input type="radio" name="q1" value="parle"> parle</label><label class="choice"><input type="radio" name="q1" value="parlons"> parlons</label><label class="choice"><input type="radio" name="q1" value="parlez"> parlez</label></div></div>
 <div class="task"><b>2. Fehlerdetektiv</b><p>In diesem Satz ist die Verbform falsch. Schreibe den ganzen verbesserten Satz auf.</p><p><i>Tu parle avec Marie.</i></p><div class="answer-label">Deine Antwort – zwei Schreibzeilen:</div><div class="answer-pad"><canvas aria-label="Handschriftliche Antwort"></canvas></div></div>
@@ -33,6 +55,50 @@
 <p class="notice">Die Schreibflächen bestehen jeweils aus genau zwei linierten Zeilen. Deine handschriftlichen Antworten werden automatisch lokal auf diesem Gerät gespeichert. Die Auswahlfragen sind Übungsaufgaben; eine automatische Benotung ist noch nicht eingebaut.</p>
 </main>
 <script>
+
+const vocabItems = [
+["vivre","leben"],["en échange","im Austausch; als Gegenleistung"],["plusieurs","mehrere"],["une possibilité","eine Möglichkeit"],["un échange scolaire","ein Schüleraustausch"],["un séjour","ein Aufenthalt"],["un accueil","ein Empfang"],["une famille d'accueil","eine Gastfamilie"],["franco-allemand / franco-allemande","deutsch-französisch"],["l'OFAJ","das DFJW (Deutsch-Französisches Jugendwerk)"],["un lycée","ein Gymnasium; ein Lycée"],["excité / excitée","aufgeregt"],["un programme d'échange","ein Austauschprogramm"],["l'Allemagne","Deutschland"],
+["participer à qc","an etw. teilnehmen"],["choisir qc/qn","etw./jdn. auswählen"],["aider qn","jdm. helfen"],["perdre qc/qn","etw./jdn. verlieren"],["préparer qc","etw. vorbereiten"],["facile","leicht"],["un(e) correspondant(e)","ein(e) Brieffreund(in); Austauschpartner(in)"],["un voyage","eine Reise"],["un mois","ein Monat"],["une journée","ein Tag"],["depuis","seit"],["ensuite","dann"],
+["difficile","schwierig"],["supporter qn/qc","jdn./etw. aushalten; ertragen"],["une annonce","eine Anzeige; eine Annonce"],["une expérience","eine Erfahrung"],["un progrès","ein Fortschritt"],["rechercher qn","jdn. suchen"],["tout / toute / tous / toutes","ganz (+ Nomen); alle (+ Nomen)"],["aller chercher qn","jdn. abholen"],["aussi rouge que","so rot wie"],["une phrase","ein Satz"],["un mot","ein Wort"],["un début","ein Anfang"],["au début","am Anfang"],["pareil / pareille","gleich"],["le skate","das Skaten; das Skateboard"],["plus long que","länger als"],["timide","schüchtern"],["disponible","verfügbar"],["moins disponible que","weniger verfügbar als"],["les chips","(Kartoffel-)Chips"],["un pays","ein Land"],["le mal du pays","das Heimweh"],
+["embêté / embêtée","verlegen; jdm. unangenehm sein"],["meilleur / meilleure","besser"],["impatient / impatiente","ungeduldig"],["à une heure de ...","eine Stunde entfernt von ..."],["la campagne","das Land (im Gegensatz zur Stadt)"],["magnifique","wunderschön; großartig"],["la réalité","die Wirklichkeit; die Realität"],["un âne / une ânesse","ein Esel / eine Eselin"],["un chien / une chienne","ein Hund / eine Hündin"],["par contre","hingegen; dagegen"],["la nuit","die Nacht"],["déçu / déçue","enttäuscht"],["pire","schlimmer"],["exprimer qc","etw. ausdrücken"],["possible","möglich"],["Ne t'en fais pas.","Mach dir nichts draus. (umgangssprachlich)"],["grave","schlimm"],["Ne t'inquiète pas.","Mach dir keine Sorgen."],["essayer de faire qc","versuchen, etw. zu tun"],
+["répéter qc","etw. wiederholen"],["Ça craint !","Das ist mies! / Das ist übel! (umgangssprachlich)"],["ressembler à qn/qc","jdm./etw. ähnlich sein"],["confondre qc","etw. verwechseln"],["poli / polie","höflich"],["gentil / gentille","nett"],["Excusez-moi !","Entschuldigen Sie! / Entschuldigung!"],
+["Il faut qc.","Du brauchst etwas."],["Tu veux t'excuser.","Du möchtest dich entschuldigen."],["Tu as un petit problème.","Du hast ein kleines Problem."],["Tu veux te rendre utile.","Du möchtest dich nützlich machen."],["À table !","Bei Tisch! / Essen ist fertig!"],
+["sonner","klingeln"],["occupé / occupée","beschäftigt; besetzt"],["sauf","außer"],["un casque","ein Sturzhelm; ein Schutzhelm"],["le plus beau / la plus belle","der schönste / die schönste / das schönste"],["une capitale","eine Hauptstadt"],["incroyable","unglaublich"],["revenir","zurückkommen"],["des hauts et des bas","Höhen und Tiefen"],
+["noter qc","etw. aufschreiben"],["un carnet de voyage","ein Reisetagebuch"],["une balade","ein Spaziergang"],["manquer à qn","jdm. fehlen"],["le meilleur / la meilleure","der beste / die beste / das beste"],["typique","typisch"],["la province","die Provinz"],["un bol","eine Schale; eine Tasse ohne Henkel"],["un savon","eine Seife"],
+["grand(e)","groß"],["plus grand(e) que","größer als"],["aussi grand(e) que","genauso groß wie"],["moins grand(e) que","weniger groß als"],["le plus grand / la plus grande","der/die/das größte"],["le moins grand / la moins grande","der/die/das am wenigsten große"],["bon / bonne","gut"],["meilleur(e) que","besser als"],["aussi bon / bonne que","genauso gut wie"],["moins bon / bonne que","weniger gut als"],["le meilleur / la meilleure","der/die/das beste"],["le moins bon / la moins bonne","der/die/das am wenigsten gute"]
+];
+let vocabOrder = vocabItems.map((_,i)=>i), vocabIndex=0, vocabFlipped=false, vocabKnown=new Set();
+try { vocabKnown = new Set(JSON.parse(localStorage.getItem('fr-vocab-known')||'[]')); } catch(e) {}
+function vocabFiltered(){const q=(document.getElementById('vocabSearch')?.value||'').trim().toLocaleLowerCase('de');return vocabOrder.filter(i=>{const [fr,de]=vocabItems[i];return (fr+' '+de).toLocaleLowerCase('de').includes(q)});}
+function vocabRender(){
+ const filtered=vocabFiltered(); if(vocabIndex>=filtered.length)vocabIndex=0;
+ const frMode=document.getElementById('vocabDirection').value==='fr';
+ const item=filtered[vocabIndex];
+ document.getElementById('vocabCount').textContent=filtered.length+' von '+vocabItems.length+' Vokabeln angezeigt';
+ document.getElementById('vocabList').innerHTML=filtered.map(i=>'<div class="topic"><span><strong>'+vocabItems[i][0]+'</strong><small>'+vocabItems[i][1]+'</small></span></div>').join('');
+ document.getElementById('vocabProgress').textContent=(filtered.length?vocabIndex+1:0)+' / '+filtered.length+' · '+vocabKnown.size+' als gekonnt markiert';
+ if(!item){document.getElementById('vocabFront').textContent='Keine Treffer';document.getElementById('vocabBack').style.display='none';return;}
+ document.getElementById('vocabCardLabel').textContent=frMode?'FRANZÖSISCH':'DEUTSCH';
+ document.getElementById('vocabFront').textContent=vocabItems[item][frMode?0:1];
+ document.getElementById('vocabBack').textContent=vocabItems[item][frMode?1:0];
+ document.getElementById('vocabBack').style.display=vocabFlipped?'block':'none';
+ document.getElementById('vocabHint').style.display=vocabFlipped?'none':'block';
+ document.getElementById('vocabFlip').textContent=vocabFlipped?'Karte verbergen':'Übersetzung zeigen';
+ document.getElementById('vocabKnown').textContent=vocabKnown.has(item)?'✓ Schon gekonnt':'✓ Kann ich';
+}
+function vocabFlip(){vocabFlipped=!vocabFlipped;vocabRender();}
+document.getElementById('vocabCard').addEventListener('click',vocabFlip);
+document.getElementById('vocabCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vocabFlip();}});
+document.getElementById('vocabFlip').addEventListener('click',vocabFlip);
+document.getElementById('vocabSearch').addEventListener('input',()=>{vocabIndex=0;vocabFlipped=false;vocabRender();});
+document.getElementById('vocabDirection').addEventListener('change',()=>{vocabFlipped=false;vocabRender();});
+document.getElementById('vocabNext').addEventListener('click',()=>{const n=vocabFiltered().length;if(n){vocabIndex=(vocabIndex+1)%n;vocabFlipped=false;vocabRender();}});
+document.getElementById('vocabPrev').addEventListener('click',()=>{const n=vocabFiltered().length;if(n){vocabIndex=(vocabIndex-1+n)%n;vocabFlipped=false;vocabRender();}});
+document.getElementById('vocabKnown').addEventListener('click',()=>{const i=vocabFiltered()[vocabIndex];if(i!==undefined){vocabKnown.add(i);localStorage.setItem('fr-vocab-known',JSON.stringify([...vocabKnown]));vocabIndex=(vocabIndex+1)%Math.max(1,vocabFiltered().length);vocabFlipped=false;vocabRender();}});
+document.getElementById('vocabAgain').addEventListener('click',()=>{const i=vocabFiltered()[vocabIndex];if(i!==undefined){vocabKnown.delete(i);localStorage.setItem('fr-vocab-known',JSON.stringify([...vocabKnown]));vocabIndex=(vocabIndex+1)%Math.max(1,vocabFiltered().length);vocabFlipped=false;vocabRender();}});
+document.getElementById('vocabShuffle').addEventListener('click',()=>{vocabOrder.sort(()=>Math.random()-.5);vocabIndex=0;vocabFlipped=false;vocabRender();});
+vocabRender();
+
 const topics=[
 ["Verben auf -er","parler, aimer und habiter konjugieren."],
 ["Artikel","le, la, l', les sowie un, une und des unterscheiden."],
