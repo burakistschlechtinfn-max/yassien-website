@@ -1,346 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meine Trainierbare KI</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        #chat-container {
-            width: 100%;
-            max-width: 500px;
-            height: 650px;
-            background: #1e293b;
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            border: 1px solid #334155;
-            overflow: hidden;
-        }
-        .chat-header {
-            background: #0f172a;
-            padding: 15px 20px;
-            border-bottom: 1px solid #334155;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .chat-header-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .chat-header h2 {
-            font-size: 1.1rem;
-            color: #38bdf8;
-        }
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background: #22c55e;
-            border-radius: 50%;
-        }
-        .knowledge-count {
-            font-size: 0.8rem;
-            color: #94a3b8;
-        }
-        #chat-box {
-            flex: 1;
-            padding: 15px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .message {
-            max-width: 85%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            line-height: 1.4;
-            word-wrap: break-word;
-        }
-        .user {
-            align-self: flex-end;
-            background: #2563eb;
-            color: white;
-            border-bottom-right-radius: 2px;
-        }
-        .ai {
-            align-self: flex-start;
-            background: #334155;
-            color: #f1f5f9;
-            border-bottom-left-radius: 2px;
-        }
-        .system-msg {
-            align-self: center;
-            background: #475569;
-            color: #cbd5e1;
-            font-size: 0.8rem;
-            border-radius: 20px;
-            padding: 4px 12px;
-        }
-        .img-preview {
-            max-width: 100%;
-            border-radius: 8px;
-            margin-top: 8px;
-        }
-        .input-container {
-            background: #0f172a;
-            border-top: 1px solid #334155;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .input-group {
-            display: flex;
-            gap: 8px;
-        }
-        input[type="text"] {
-            flex: 1;
-            padding: 12px;
-            background: #1e293b;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            color: white;
-            font-size: 0.95rem;
-            outline: none;
-        }
-        input[type="text"]:focus {
-            border-color: #38bdf8;
-        }
-        button, label.file-btn {
-            padding: 12px 16px;
-            background: #0284c7;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-        button:hover, label.file-btn:hover {
-            background: #0369a1;
-        }
-        input[type="file"] {
-            display: none;
-        }
-        .tools-bar {
-            display: flex;
-            gap: 8px;
-        }
-        .tool-btn {
-            background: #334155;
-            font-size: 0.75rem;
-            padding: 6px 10px;
-        }
-        .tool-btn:hover {
-            background: #475569;
-        }
-    </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ee"><title>Bonjour! – Französisch Lernheft</title>
+<style>
+:root{--bg:#f5f3ee;--paper:#fffefa;--ink:#28334a;--muted:#758096;--blue:#6678b9;--lav:#eef0fb;--line:#e7e5df;--pink:#f7e9e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:22px clamp(18px,4vw,48px);background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--blue)}.sub,.muted{color:var(--muted)}.sub{font-size:13px}nav{display:flex;gap:8px;flex-wrap:wrap;padding:13px clamp(14px,4vw,48px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}button,.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:11px;font:inherit;cursor:pointer}button:hover,.tab.active{background:var(--lav);border-color:#c9cfee}.tab.active{font-weight:750}main{max-width:1120px;margin:26px auto;padding:0 16px}.panel{display:none}.panel.active{display:block}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1px;margin:7px 0}h2{font-size:20px;margin:0 0 8px}h3{margin:12px 0 5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 6px 22px #26334a08}.card p{color:var(--muted)}.tag{display:inline-block;background:var(--lav);color:#4d5e9e;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:750}.hero{padding:26px;background:linear-gradient(120deg,#f0effb,#fffefa 70%);border-radius:20px;margin-bottom:17px;border:1px solid var(--line)}.lesson{margin-top:12px;padding:15px;background:#f7f7ff;border-radius:13px}.example{border-left:3px solid var(--blue);padding:9px 13px;background:white;margin:10px 0;border-radius:0 9px 9px 0}.task{padding:14px 0;border-bottom:1px solid var(--line)}textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;background:white;margin-top:8px}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:13px 0}.toolbar button.active{background:#e2e7fb;border-color:#9eaddf}.toolbar label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}input[type=color]{width:32px;height:29px;border:0;background:transparent;padding:0}input[type=range]{width:84px}.paper-wrap{background:#dedbd4;padding:10px;border-radius:15px;overflow:auto}#paper{display:block;width:100%;height:600px;background-color:#fffefa;background-image:linear-gradient(#fffefa 31px,#e6eaf1 32px);background-size:100% 32px;border-radius:7px;touch-action:none;cursor:crosshair;box-shadow:0 2px 12px #0001}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.progress{height:8px;background:#e8e9ef;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:var(--blue)}.checkrow{display:flex;align-items:center;gap:9px;padding:7px 0}.checkrow input{accent-color:var(--blue)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}#paper{height:500px}.two{grid-template-columns:1fr}nav{position:static}}
+</style></head>
 <body>
-
-    <div id="chat-container">
-        <div class="chat-header">
-            <div class="chat-header-title">
-                <div class="status-dot"></div>
-                <h2>Smarte KI v2.0</h2>
-            </div>
-            <div class="knowledge-count" id="knowledge-count">Wissen: 0 Lektionen</div>
-        </div>
-        
-        <div id="chat-box">
-            <div class="message ai">
-                <strong>KI:</strong> Hallo! Ich kann aus deinen Antworten lernen, Fotos verarbeiten und online nach Daten suchen.<br><br>
-                💡 <em>Tipp:</em> Wenn ich etwas Falsches antworte, antworte mir mit: <code>lerne: [Frage] = [Antwort]</code>
-            </div>
-        </div>
-
-        <div class="input-container">
-            <div class="tools-bar">
-                <label class="file-btn tool-btn">
-                    📷 Bild laden
-                    <input type="file" id="image-input" accept="image/*" onchange="handleImageUpload(event)">
-                </label>
-                <button class="tool-btn" onclick="resetBrain()">🧠 Wissen zurücksetzen</button>
-            </div>
-            <div class="input-group">
-                <input type="text" id="user-input" placeholder="Schreibe eine Nachricht..." onkeypress="handleKeyPress(event)">
-                <button onclick="sendMessage()">Senden</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Lokale Wissensdatenbank
-        let customBrain = JSON.parse(localStorage.getItem("ai_brain")) || {};
-
-        function updateKnowledgeCount() {
-            const count = Object.keys(customBrain).length;
-            document.getElementById("knowledge-count").innerText = `Wissen: ${count} Lektionen`;
-        }
-        updateKnowledgeCount();
-
-        function saveBrain() {
-            localStorage.setItem("ai_brain", JSON.stringify(customBrain));
-            updateKnowledgeCount();
-        }
-
-        function resetBrain() {
-            if (confirm("Möchtest du das gesamte gelernte Wissen der KI zurücksetzen?")) {
-                customBrain = {};
-                saveBrain();
-                appendMessage("System", "Das Gedächtnis wurde zurückgesetzt.", "system-msg");
-            }
-        }
-
-        function appendMessage(sender, text, className, isHTML = false) {
-            const chatBox = document.getElementById("chat-box");
-            const msgDiv = document.createElement("div");
-            msgDiv.className = `message ${className}`;
-            if (isHTML) {
-                msgDiv.innerHTML = `<strong>${sender}:</strong> ${text}`;
-            } else {
-                msgDiv.innerText = `${sender}: ${text}`;
-            }
-            chatBox.appendChild(msgDiv);
-            chatBox.scrollTop = chatBox.scrollHeight;
-        }
-
-        // Levenshtein-Distanz für unscharfe Wort-Übereinstimmung (Fuzzy Match)
-        function getSimilarity(a, b) {
-            if (a.length === 0) return b.length;
-            if (b.length === 0) return a.length;
-            const matrix = [];
-            for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-            for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-
-            for (let i = 1; i <= b.length; i++) {
-                for (let j = 1; j <= a.length; j++) {
-                    if (b.charAt(i - 1) === a.charAt(j - 1)) {
-                        matrix[i][j] = matrix[i - 1][j - 1];
-                    } else {
-                        matrix[i][j] = Math.min(
-                            matrix[i - 1][j - 1] + 1,
-                            matrix[i][j - 1] + 1,
-                            matrix[i - 1][j] + 1
-                        );
-                    }
-                }
-            }
-            return 1 - matrix[b.length][a.length] / Math.max(a.length, b.length);
-        }
-
-        // Internet-Zugriff über Wikipedia API
-        async function fetchWikipedia(query) {
-            try {
-                const url = `https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`;
-                const response = await fetch(url);
-                if (!response.ok) return null;
-                const data = await response.json();
-                return data.extract || null;
-            } catch (e) {
-                return null;
-            }
-        }
-
-        async function getAIResponse(userInput) {
-            const raw = userInput.trim();
-            const lower = raw.toLowerCase();
-
-            // 1. Manuelles Training (Syntax: "lerne: Frage = Antwort")
-            if (lower.startsWith("lerne:")) {
-                const content = raw.replace(/^lerne:/i, "").trim();
-                const parts = content.split("=");
-                if (parts.length === 2) {
-                    const q = parts[0].trim().toLowerCase();
-                    const a = parts[1].trim();
-                    customBrain[q] = a;
-                    saveBrain();
-                    return `Danke! Ich habe gelernt: Wenn jemand "${q}" fragt, antworte ich: "${a}".`;
-                } else {
-                    return "Bitte nutze das Format: `lerne: Frage = Antwort`";
-                }
-            }
-
-            // 2. Suche in gelernten Antworten (Gedächtnis)
-            for (let key in customBrain) {
-                if (getSimilarity(lower, key) > 0.75 || lower.includes(key)) {
-                    return customBrain[key];
-                }
-            }
-
-            // 3. Internet-Recherche (z. B. "suche: Berlin" oder "was ist [...]")
-            if (lower.startsWith("suche ") || lower.startsWith("was ist ") || lower.startsWith("wer ist ")) {
-                const topic = raw.replace(/^(suche|was ist|wer ist)\s+/i, "").replace("?", "").trim();
-                appendMessage("KI", "🌐 Suche im Internet...", "ai");
-                const wikiResult = await fetchWikipedia(topic);
-                if (wikiResult) {
-                    return `**Internet-Ergebnis (${topic}):**\n${wikiResult}`;
-                }
-            }
-
-            // 4. Standard-Logik
-            if (lower.includes("hallo") || lower.includes("hi")) return "Hallo! Wie kann ich dir heute helfen?";
-            if (lower.includes("uhr")) return `Es ist ${new Date().toLocaleTimeString("de-DE", {hour:'2-digit', minute:'2-digit'})} Uhr.`;
-            if (lower.includes("datum")) return `Heute ist der ${new Date().toLocaleDateString("de-DE")}.`;
-
-            // 5. Unbekannte Frage -> Bietet Training an
-            return `Das weiß ich noch nicht. Du kannst es mir aber beibringen!\nSchreib einfach:\n\`lerne: ${raw} = [Deine Antwort]\``;
-        }
-
-        async function sendMessage() {
-            const inputField = document.getElementById("user-input");
-            const text = inputField.value.trim();
-            if (text === "") return;
-
-            appendMessage("Du", text, "user");
-            inputField.value = "";
-
-            const aiReply = await getAIResponse(text);
-            appendMessage("KI", aiReply, "ai", true);
-        }
-
-        function handleImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imgUrl = e.target.result;
-                appendMessage("Du", `Bild hochgeladen:<br><img src="${imgUrl}" class="img-preview">`, "user", true);
-
-                setTimeout(() => {
-                    appendMessage("KI", `Ich habe das Bild empfangen (${file.name}, ${Math.round(file.size / 1024)} KB). Du kannst mir beibringen, wie ich auf bestimmte Bilder reagieren soll!`, "ai");
-                }, 500);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleKeyPress(event) {
-            if (event.key === "Enter") sendMessage();
-        }
-    </script>
-</body>
-</html>
+<header><div><div class="brand">Bonjour<span>!</span> Français</div><div class="sub">Dein digitales Französisch-Lernheft</div></div><div class="tag">APPRENDRE · PRATIQUER · RÉUSSIR</div></header>
+<nav aria-label="Hauptnavigation"><button class="tab active" data-tab="start">Start</button><button class="tab" data-tab="lessons">Lektionen</button><button class="tab" data-tab="practice">Übungen</button><button class="tab" data-tab="exam1">Probearbeit 1</button><button class="tab" data-tab="exam2">Probearbeit 2</button><button class="tab" data-tab="notebook">Schreibheft</button></nav>
+<main>
+<section id="start" class="panel active"><div class="hero"><span class="tag">BIENVENUE!</span><h1>Salut! Bereit für Französisch?</h1><p class="muted">Lerne Grammatik, übe eigene Sätze und bearbeite kleine Probearbeiten. In deinem Schreibheft kannst du mit Finger oder Apple Pencil schreiben.</p></div><div class="grid">
+<article class="card"><span class="tag">01 · LERNEN</span><h2>Lektionen</h2><p>Erklärungen, Regeln und Beispiele – Schritt für Schritt.</p><button data-go="lessons">Zu den Lektionen →</button></article>
+<article class="card"><span class="tag">02 · ÜBEN</span><h2>Übungen</h2><p>Festige dein Wissen mit kurzen Aufgaben.</p><button data-go="practice">Übungen starten →</button></article>
+<article class="card"><span class="tag">03 · TESTEN</span><h2>Probearbeiten</h2><p>Zwei Übungsarbeiten mit Grammatik und Schreibaufgaben.</p><button data-go="exam1">Probearbeit öffnen →</button></article>
+<article class="card"><span class="tag">04 · SCHREIBEN</span><h2>Digitales Schreibheft</h2><p>Stift, Radierer, Marker, Farben und Rückgängig-Funktion.</p><button data-go="notebook">Schreibheft öffnen →</button></article></div>
+<div class="card" style="margin-top:15px"><h2>Meine Lern-Checkliste</h2><div id="checks"><label class="checkrow"><input type="checkbox" data-save="c1"> Ich kann Verben auf -er konjugieren.</label><label class="checkrow"><input type="checkbox" data-save="c2"> Ich kenne die bestimmten und unbestimmten Artikel.</label><label class="checkrow"><input type="checkbox" data-save="c3"> Ich kann mich auf Französisch vorstellen.</label><label class="checkrow"><input type="checkbox" data-save="c4"> Ich habe beide Probearbeiten bearbeitet.</label></div><div class="progress"><span id="progress"></span></div><div class="small" id="progressText">0 von 4 erledigt</div></div></section>
+<section id="lessons" class="panel"><h1>Lektionen</h1><p class="muted">Lies die Erklärung und probiere eigene Beispiele im Schreibheft aus.</p><div class="grid" style="margin-top:14px">
+<article class="card"><span class="tag">GRAMMATIK 01</span><h2>Les verbes en -er</h2><p>Regelmäßige Verben auf -er konjugieren.</p><div class="lesson"><b>So geht's</b><p>Entferne bei <i>parler</i> die Endung <b>-er</b>. Ergänze dann die passende Endung:</p><div class="example">je parl<b>e</b> · tu parl<b>es</b> · il/elle parl<b>e</b><br>nous parl<b>ons</b> · vous parl<b>ez</b> · ils/elles parl<b>ent</b></div><p><b>Merke:</b> Die Endungen sind -e, -es, -e, -ons, -ez, -ent.</p></div></article>
+<article class="card"><span class="tag">GRAMMATIK 02</span><h2>Les articles</h2><p>Artikel begleiten ein Nomen.</p><div class="lesson"><div class="example"><b>Bestimmt:</b> le (männlich), la (weiblich), l' (vor Vokal), les (Plural).</div><div class="example"><b>Unbestimmt:</b> un (männlich), une (weiblich), des (Plural).</div><p>Beispiele: le livre, la table, l'école, les amis.</p></div></article>
+<article class="card"><span class="tag">SCHREIBEN 03</span><h2>Écrire un profil</h2><p>Ein kurzes persönliches Profil schreiben.</p><div class="lesson"><ol><li>Begrüßung: Bonjour!</li><li>Name: Je m'appelle …</li><li>Alter: J'ai … ans.</li><li>Wohnort: J'habite à …</li><li>Hobbys: J'aime … / Je n'aime pas …</li><li>Abschluss: À bientôt!</li></ol><div class="example">Bonjour! Je m'appelle Lina. J'ai douze ans. J'habite à Berlin. J'aime la musique et le sport. À bientôt!</div></div></article>
+<article class="card"><span class="tag">GRAMMATIK 04</span><h2>La négation</h2><p>Eine Verneinung bildest du oft mit <b>ne … pas</b>.</p><div class="lesson"><div class="example">Je parle français. → Je <b>ne</b> parle <b>pas</b> français.</div><p>Vor einem Vokal wird ne zu n': Je n'aime pas le café.</p></div></article></div></section>
+<section id="practice" class="panel"><h1>Übungen</h1><p class="muted">Schreibe deine Antworten in die Felder oder nutze das Schreibheft.</p><article class="card" style="margin-top:14px"><h2>Exercice 1 – Conjugaison</h2><div class="task">1. Je ______ (parler) français.<textarea placeholder="Deine Antwort …"></textarea></div><div class="task">2. Nous ______ (aimer) la musique.<textarea placeholder="Deine Antwort …"></textarea></div><div class="task">3. Vous ______ (habiter) à Bonn.<textarea placeholder="Deine Antwort …"></textarea></div><h2 style="margin-top:18px">Exercice 2 – Présentation</h2><p>Schreibe drei Sätze über dich auf Französisch.</p><textarea placeholder="Je m'appelle …"></textarea><div class="actions"><button data-go="notebook">Im Schreibheft weiterschreiben</button></div></article></section>
+<section id="exam1" class="panel"><h1>Probearbeit 1</h1><p class="muted">Themen: Verben auf -er, Artikel und persönliches Profil.</p><article class="card" style="margin-top:14px"><div class="task"><b>Aufgabe 1 · Verben (6 Punkte)</b><p>Setze die richtige Form von parler ein: je, tu, il/elle, nous, vous, ils/elles.</p><textarea placeholder="Antworten …"></textarea></div><div class="task"><b>Aufgabe 2 · Artikel (4 Punkte)</b><p>Ergänze: ___ livre · ___ école · ___ table · ___ amis.</p><textarea placeholder="Antworten …"></textarea></div><div class="task"><b>Aufgabe 3 · Schreiben (10 Punkte)</b><p>Schreibe ein persönliches Profil auf Französisch (5–7 Sätze). Nutze Name, Alter, Wohnort und Hobbys.</p><textarea placeholder="Ton profil …"></textarea></div><button data-go="notebook">Mit dem Stift bearbeiten</button></article></section>
+<section id="exam2" class="panel"><h1>Probearbeit 2</h1><p class="muted">Themen: Verneinung, Vorlieben und kurze Texte.</p><article class="card" style="margin-top:14px"><div class="task"><b>Aufgabe 1 · Verneinung (6 Punkte)</b><p>Verneine: J'aime le sport. / Tu parles anglais. / Nous habitons à Paris.</p><textarea placeholder="Antworten …"></textarea></div><div class="task"><b>Aufgabe 2 · Übersetzen (6 Punkte)</b><p>Übersetze ins Französische: Ich heiße … / Ich bin … Jahre alt. / Ich mag Musik.</p><textarea placeholder="Antworten …"></textarea></div><div class="task"><b>Aufgabe 3 · Schreiben (8 Punkte)</b><p>Schreibe eine kurze Nachricht an einen französischen Austauschpartner und stelle dich vor.</p><textarea placeholder="Bonjour …"></textarea></div><button data-go="notebook">Mit dem Stift bearbeiten</button></article></section>
+<section id="notebook" class="panel"><h1>Mein Schreibheft</h1><p class="muted">Wähle ein Werkzeug und schreibe direkt auf das Blatt. Funktioniert mit Finger oder Apple Pencil auf unterstützten iPads.</p>
+<div class="toolbar" role="toolbar" aria-label="Schreibwerkzeuge"><button class="active" data-tool="pen">✏️ Stift</button><button data-tool="eraser">◽ Radierer</button><button data-tool="marker">🖍 Marker</button><button data-tool="lasso">〰 Lasso</button><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="clear">Blatt leeren</button><label>Farbe <input id="color" type="color" value="#26334a"></label><label>Stärke <input id="size" type="range" min="1" max="18" value="3"></label></div>
+<div class="paper-wrap"><canvas id="paper" aria-label="Digitale Schreibfläche"></canvas></div><div class="actions"><button id="save">Notiz speichern</button><button id="download">Als PNG exportieren</button></div><p class="small" id="saveStatus">Deine Striche werden lokal in diesem Browser gespeichert, sobald du „Notiz speichern“ wählst.</p>
+<p class="small">Hinweis: Der Lasso-Modus markiert einen Bereich. Das Verschieben einzelner ausgewählter Striche ist in dieser ersten Version noch nicht eingebaut. Die Website ist ein Lernprototyp; deine Antworten werden nicht automatisch korrigiert.</p></section>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
+function show(id){tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));panels.forEach(p=>p.classList.toggle('active',p.id===id));if(id==='notebook')setTimeout(resizeCanvas,30)}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+document.querySelectorAll('[data-save]').forEach(c=>{c.checked=localStorage.getItem('fr-'+c.dataset.save)==='1';c.addEventListener('change',()=>{localStorage.setItem('fr-'+c.dataset.save,c.checked?'1':'0');updateProgress()})});
+function updateProgress(){let n=[...document.querySelectorAll('[data-save]')].filter(x=>x.checked).length;document.getElementById('progress').style.width=(n*25)+'%';document.getElementById('progressText').textContent=n+' von 4 erledigt'}updateProgress();
+const canvas=document.getElementById('paper'),ctx=canvas.getContext('2d');let tool='pen',drawing=false,current=null,strokes=[],redoStack=[],lassoStart=null,lassoRect=null;
+function resizeCanvas(){const r=canvas.getBoundingClientRect();if(!r.width)return;const dpr=Math.max(1,devicePixelRatio||1);const prev=document.createElement('canvas');prev.width=canvas.width;prev.height=canvas.height;if(prev.width)prev.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(prev.width)ctx.drawImage(prev,0,0,prev.width,prev.height,0,0,r.width,r.height);else{const saved=localStorage.getItem('fr-notes');if(saved){try{strokes=JSON.parse(saved);redraw()}catch{}}}}
+function drawStroke(s){if(!s.points.length)return;ctx.save();ctx.globalCompositeOperation=s.tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=s.tool==='marker'?'#f4d35e':s.color;ctx.globalAlpha=s.tool==='marker'?.32:1;ctx.lineWidth=s.tool==='eraser'?s.size*5:s.tool==='marker'?s.size*4:s.size;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(s.points[0].x,s.points[0].y);s.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(s.points.length===1)ctx.lineTo(s.points[0].x+.1,s.points[0].y+.1);ctx.stroke();ctx.restore()}
+function redraw(){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);strokes.forEach(drawStroke);if(lassoRect){ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#5269a8';ctx.strokeRect(lassoRect.x,lassoRect.y,lassoRect.w,lassoRect.h);ctx.restore()}}
+function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);const p=pos(e);if(tool==='lasso'){lassoStart=p;lassoRect={x:p.x,y:p.y,w:0,h:0};redraw();return}drawing=true;current={tool,color:document.getElementById('color').value,size:+document.getElementById('size').value,points:[p]};strokes.push(current);redoStack=[];drawStroke(current)});
+canvas.addEventListener('pointermove',e=>{if(tool==='lasso'&&lassoStart){const p=pos(e);lassoRect={x:Math.min(p.x,lassoStart.x),y:Math.min(p.y,lassoStart.y),w:Math.abs(p.x-lassoStart.x),h:Math.abs(p.y-lassoStart.y)};redraw();return}if(!drawing||!current)return;current.points.push(pos(e));redraw()});
+function finish(){drawing=false;current=null;lassoStart=null}canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b))}));
+document.getElementById('undo').onclick=()=>{if(strokes.length)redoStack.push(strokes.pop());redraw()};document.getElementById('redo').onclick=()=>{if(redoStack.length)strokes.push(redoStack.pop());redraw()};
+document.getElementById('clear').onclick=()=>{if(confirm('Möchtest du das Blatt wirklich leeren?')){strokes=[];redoStack=[];lassoRect=null;redraw();localStorage.removeItem('fr-notes')}};
+document.getElementById('save').onclick=()=>{localStorage.setItem('fr-notes',JSON.stringify(strokes));document.getElementById('saveStatus').textContent='Gespeichert auf diesem Gerät.'};
+document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.download='franzoesisch-notizen.png';a.href=canvas.toDataURL('image/png');a.click()};
+window.addEventListener('resize',()=>{if(document.getElementById('notebook').classList.contains('active'))resizeCanvas()});
+</script></body></html>
