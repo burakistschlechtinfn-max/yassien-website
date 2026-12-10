@@ -108,7 +108,7 @@ document.getElementById('vocabShuffle').addEventListener('click',()=>{vocabOrder
 vocabRender();
 function normalizeVocabAnswer(value){
  return value.toLocaleLowerCase('fr').normalize('NFC').trim()
-  .replace(/[.!?;:,]/g,'').replace(/\\s+/g,' ');
+  .replace(/[.!?;:,]/g,'').replace(/\s+/g,' ');
 }
 function checkVocabWritten(){
  const filtered=vocabFiltered(), item=filtered[vocabIndex];
