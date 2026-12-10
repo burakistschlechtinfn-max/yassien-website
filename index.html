@@ -36,6 +36,14 @@
 <button id="vocabPrev">← Zurück</button><button id="vocabNext">Weiter →</button><button id="vocabShuffle">Mischen</button>
 </div>
 <p class="notice" id="vocabProgress"></p>
+<div class="lessonbox" style="text-align:left">
+<h3>Selbst schreiben – mit Apple Pencil</h3>
+<p class="notice">Schreibe die Übersetzung ins Feld. Auf dem iPad kannst du dafür die Handschrift-Eingabe (Scribble/Kritzeln) mit dem Apple Pencil verwenden. Die Website kontrolliert anschließend den erkannten Text.</p>
+<label for="vocabWritten"><b>Deine Übersetzung</b></label>
+<input id="vocabWritten" type="text" autocomplete="off" placeholder="Hier mit dem Apple Pencil schreiben …" style="display:block;width:100%;margin-top:8px;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff">
+<div class="actions"><button id="vocabCheck" class="primary">Antwort kontrollieren</button><button id="vocabShowAnswer">Lösung anzeigen</button></div>
+<p id="vocabFeedback" aria-live="polite" style="font-weight:700"></p>
+</div>
 </div>
 <div class="card"><h2>Alle Vokabeln auf einen Blick</h2><div id="vocabList"></div></div>
 </section>
@@ -98,6 +106,43 @@ document.getElementById('vocabKnown').addEventListener('click',()=>{const i=voca
 document.getElementById('vocabAgain').addEventListener('click',()=>{const i=vocabFiltered()[vocabIndex];if(i!==undefined){vocabKnown.delete(i);localStorage.setItem('fr-vocab-known',JSON.stringify([...vocabKnown]));vocabIndex=(vocabIndex+1)%Math.max(1,vocabFiltered().length);vocabFlipped=false;vocabRender();}});
 document.getElementById('vocabShuffle').addEventListener('click',()=>{vocabOrder.sort(()=>Math.random()-.5);vocabIndex=0;vocabFlipped=false;vocabRender();});
 vocabRender();
+function normalizeVocabAnswer(value){
+ return value.toLocaleLowerCase('fr').normalize('NFC').trim()
+  .replace(/[.!?;:,]/g,'').replace(/\\s+/g,' ');
+}
+function checkVocabWritten(){
+ const filtered=vocabFiltered(), item=filtered[vocabIndex];
+ const field=document.getElementById('vocabWritten'), feedback=document.getElementById('vocabFeedback');
+ if(item===undefined){feedback.textContent='Keine Vokabel ausgewählt.';return;}
+ const frMode=document.getElementById('vocabDirection').value==='fr';
+ const expected=vocabItems[item][frMode?1:0];
+ const alternatives=expected.split(';').map(normalizeVocabAnswer);
+ const entered=normalizeVocabAnswer(field.value);
+ if(!entered){feedback.textContent='Schreibe zuerst eine Antwort.';feedback.style.color='#9a6410';return;}
+ if(alternatives.includes(entered)){
+  feedback.textContent='✓ Richtig! Gut gemacht.';
+  feedback.style.color='#287548';
+  vocabKnown.add(item);localStorage.setItem('fr-vocab-known',JSON.stringify([...vocabKnown]));
+  vocabRender();
+ } else {
+  feedback.textContent='Noch nicht ganz. Prüfe besonders die Akzente (é, è, ç) und versuche es erneut.';
+  feedback.style.color='#a33b37';
+ }
+}
+document.getElementById('vocabCheck').addEventListener('click',checkVocabWritten);
+document.getElementById('vocabWritten').addEventListener('keydown',e=>{if(e.key==='Enter')checkVocabWritten();});
+document.getElementById('vocabShowAnswer').addEventListener('click',()=>{
+ const item=vocabFiltered()[vocabIndex];if(item===undefined)return;
+ const frMode=document.getElementById('vocabDirection').value==='fr';
+ document.getElementById('vocabFeedback').textContent='Lösung: '+vocabItems[item][frMode?1:0];
+ document.getElementById('vocabFeedback').style.color='var(--blue)';
+});
+['vocabNext','vocabPrev','vocabKnown','vocabAgain','vocabShuffle'].forEach(id=>{
+ document.getElementById(id).addEventListener('click',()=>{
+  document.getElementById('vocabWritten').value='';
+  document.getElementById('vocabFeedback').textContent='';
+ });
+});
 
 const topics=[
 ["Verben auf -er","parler, aimer und habiter konjugieren."],
